@@ -1,0 +1,23 @@
+version: '3.3'
+
+services:
+  db:
+    image: mysql:5.7
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: glpidb
+      MYSQL_USER: glpi
+      MYSQL_PASSWORD: glpi
+    volumes:
+      - ./mysql:/var/lib/mysql
+
+  glpi:
+    image: diouxx/glpi
+    restart: always
+    ports:
+      - 80:80
+    environment:
+      TIMEZONE: America/Sao_Paulo
+    volumes:
+      - ./glpi:/var/www/html/glpi
